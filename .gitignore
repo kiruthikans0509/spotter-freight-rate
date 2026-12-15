@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.venv/
+venv/
+env/
+
+# Model artifacts
+models/*.pkl
+models/*.joblib
+
+# Source data
+data/*.csv
+
+# Local outputs (scorer_results intentionally tracked if produced)
+
