@@ -47,7 +47,28 @@ class FreightCleaner:
         out["weight"] = weight.fillna(equipment_median).fillna(self.weight_medians_["__global__"])
         market = pd.to_numeric(out["market_index"], errors="coerce")
         out["market_index_missing_flag"] = market.isna().astype("int8")
-        out["market_index"] = market.fillna(self.market_median_)
+        # Feature-only imputation may use contemporaneous loads within the same
+        # dataset/split. It never consults posted_rate. Date medians are then
+        # interpolated over the observed date sequence before train-global fallback.
+        observed_date_median = market.groupby(out["date"]).median()
+        same_date = out["date"].map(observed_date_median)
+        needs_fill = market.isna()
+        same_date_used = needs_fill & same_date.notna()
+        market = market.mask(needs_fill, same_date)
+        date_series = observed_date_median.reindex(pd.Index(sorted(out.date.dropna().unique())))
+        interpolated_daily = date_series.interpolate(method="linear", limit_direction="both")
+        date_interp = out["date"].map(interpolated_daily)
+        needs_fill = market.isna()
+        interpolation_used = needs_fill & date_interp.notna()
+        market = market.mask(needs_fill, date_interp).fillna(self.market_median_)
+        out["market_index_same_date_fallback_flag"] = same_date_used.astype("int8")
+        out["market_index_interpolation_fallback_flag"] = interpolation_used.astype("int8")
+        out["market_index_global_fallback_flag"] = (needs_fill & date_interp.isna()).astype("int8")
+        # A date-level feature is separate from the per-load value. With partial
+        # missingness, its median uses available rows; wholly missing dates use
+        # the same interpolation/global fallback series.
+        out["market_index_daily"] = out["date"].map(observed_date_median).fillna(out["date"].map(interpolated_daily)).fillna(self.market_median_)
+        out["market_index"] = market
         distance = pd.to_numeric(out["distance"], errors="coerce")
         out["short_haul_flag"] = distance.lt(100).fillna(False).astype("int8")
         return out

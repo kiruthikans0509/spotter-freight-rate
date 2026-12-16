@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 import seaborn as sns
 
-from .cleaning import target_outlier_summary
+from .cleaning import FreightCleaner, target_outlier_summary
 
 ROOT = Path(__file__).resolve().parents[1]
 FIG = ROOT / "reports" / "figures"
@@ -51,6 +51,17 @@ def main() -> None:
     train["week"] = train.date.dt.to_period("W").astype(str)
     train["dow"] = train.date.dt.day_name()
     val["month"] = val.date.dt.to_period("M").astype(str)
+    print("=== MARKET INDEX DAILY STRUCTURE ===")
+    train_daily = train.groupby("date").market_index
+    train_date_median = train_daily.median()
+    daily_std = train_date_median.std()
+    within_std = train_daily.std().mean()
+    print(f"date coverage train={train.date.nunique()} ({train.date.min().date()}..{train.date.max().date()}); validation={val.date.nunique()} ({val.date.min().date()}..{val.date.max().date()})")
+    print(f"market_index mean within-date std={within_std:.6f}; between-date std of daily medians={daily_std:.6f}; ratio={within_std/daily_std:.4f}; daily median lag-1 autocorrelation={train_date_median.autocorr():.6f}")
+    cleaner = FreightCleaner().fit(train)
+    for label, frame in (("train", train), ("validation", val)):
+        cleaned = cleaner.transform(frame)
+        print(f"{label} market_index fallback counts: same-date={cleaned.market_index_same_date_fallback_flag.sum()}, interpolation={cleaned.market_index_interpolation_fallback_flag.sum()}, global={cleaned.market_index_global_fallback_flag.sum()}; missing flags={cleaned.market_index_missing_flag.sum()}")
     print("=== SHAPES / SCHEMA ===")
     print(f"train={train.shape}; validation={val.shape}")
     print("train dtypes:\n" + train.dtypes.astype(str).to_string())
