@@ -1,0 +1,2 @@
+best_model_by_mean_MAE,fold4_positive_predictions,fold4_rows,train_target_min,train_target_max,fold4_pred_below_train_target_min,fold4_pred_above_train_target_max,best_LGBM_target_variant,best_LGBM_objective
+ablation_without_7d_market_mean,9523,9523,57.22,25533.0,0,0,log_rate_per_mile_smearing,l1

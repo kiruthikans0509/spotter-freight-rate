@@ -1,0 +1,25 @@
+model,test_month,MAE,MAPE_%,MedAE,RMSE,MAE_clean,MAPE_clean_%
+1 naive median rate/mile,7,144.128,6.075,63.274,640.569,91.516,4.017
+1 naive median rate/mile,8,127.331,6.083,56.451,620.764,78.597,3.734
+1 naive median rate/mile,9,130.935,5.71,59.0,622.388,85.513,3.738
+1 naive median rate/mile,10,138.68,6.655,58.315,653.488,79.59,3.713
+2 linear Huber (log),7,135.751,5.516,58.18,637.913,83.098,3.455
+2 linear Huber (log),8,107.957,5.252,44.425,616.028,58.946,2.893
+2 linear Huber (log),9,115.533,4.975,48.038,619.065,70.025,2.995
+2 linear Huber (log),10,120.791,5.782,46.824,651.172,61.421,2.851
+3 LightGBM + market_index + quote_signal,7,96.891,3.957,27.75,628.929,43.701,1.854
+3 LightGBM + market_index + quote_signal,8,122.377,5.861,54.053,621.431,73.653,3.607
+3 LightGBM + market_index + quote_signal,9,149.639,6.01,77.262,628.765,104.713,4.126
+3 LightGBM + market_index + quote_signal,10,126.254,5.827,51.626,653.603,67.161,2.983
+"4 LightGBM (chosen, no market_index/quote_signal)",7,120.239,4.829,47.282,632.494,67.475,2.76
+"4 LightGBM (chosen, no market_index/quote_signal)",8,91.149,4.26,27.557,613.768,41.932,1.891
+"4 LightGBM (chosen, no market_index/quote_signal)",9,97.073,4.03,29.529,613.778,51.38,2.037
+"4 LightGBM (chosen, no market_index/quote_signal)",10,101.6,4.799,28.616,647.471,42.09,1.875
+"5 CatBoost (log, no mi/qs)",7,131.689,5.314,50.168,638.624,78.938,3.26
+"5 CatBoost (log, no mi/qs)",8,109.404,5.046,36.005,620.912,60.315,2.683
+"5 CatBoost (log, no mi/qs)",9,112.197,4.667,38.259,617.645,66.752,2.688
+"5 CatBoost (log, no mi/qs)",10,115.6,5.364,35.627,650.456,56.579,2.47
+6 blend LightGBM + CatBoost,7,123.075,4.938,47.02,634.332,70.28,2.876
+6 blend LightGBM + CatBoost,8,96.439,4.473,29.57,615.754,47.232,2.105
+6 blend LightGBM + CatBoost,9,101.143,4.193,31.781,614.573,55.529,2.205
+6 blend LightGBM + CatBoost,10,105.211,4.928,30.263,648.013,45.893,2.018

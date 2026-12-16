@@ -1,0 +1,50 @@
+C:\Users\kiruthikan S\Downloads\Spotter-ML internship\src\features.py:95: FutureWarning: The behavior of array concatenation with empty entries is deprecated. In a future version, this will no longer exclude empty items when determining the result dtype. To retain the old behavior, exclude the empty entries before the concat operation.
+  daily=pd.concat([history,current]).groupby(level=0).last().sort_index()
+C:\Users\kiruthikan S\Downloads\Spotter-ML internship\src\features.py:95: FutureWarning: The behavior of array concatenation with empty entries is deprecated. In a future version, this will no longer exclude empty items when determining the result dtype. To retain the old behavior, exclude the empty entries before the concat operation.
+  daily=pd.concat([history,current]).groupby(level=0).last().sort_index()
+C:\Users\kiruthikan S\Downloads\Spotter-ML internship\src\features.py:95: FutureWarning: The behavior of array concatenation with empty entries is deprecated. In a future version, this will no longer exclude empty items when determining the result dtype. To retain the old behavior, exclude the empty entries before the concat operation.
+  daily=pd.concat([history,current]).groupby(level=0).last().sort_index()
+C:\Users\kiruthikan S\Downloads\Spotter-ML internship\src\features.py:95: FutureWarning: The behavior of array concatenation with empty entries is deprecated. In a future version, this will no longer exclude empty items when determining the result dtype. To retain the old behavior, exclude the empty entries before the concat operation.
+  daily=pd.concat([history,current]).groupby(level=0).last().sort_index()
+=== CHRONOLOGICAL FOLDS ===
+ fold            train_dates             test_dates  train_rows  test_rows
+fold1 2025-01-01..2025-02-28 2025-03-01..2025-04-30        9255       9855
+fold2 2025-01-01..2025-04-30 2025-05-01..2025-06-30       19110       9696
+fold3 2025-01-01..2025-06-30 2025-07-01..2025-08-31       28806       9671
+fold4 2025-01-01..2025-08-31 2025-09-01..2025-10-31       38477       9523
+Prepared fold1: X_train=(9255, 36), X_test=(9855, 36), target encodings OOF by earlier date
+Prepared fold2: X_train=(19110, 36), X_test=(9696, 36), target encodings OOF by earlier date
+Prepared fold3: X_train=(28806, 36), X_test=(9671, 36), target encodings OOF by earlier date
+Prepared fold4: X_train=(38477, 36), X_test=(9523, 36), target encodings OOF by earlier date
+Best default LGBM target by mean fold MAE: log_rate_per_mile_smearing
+Best objective by mean fold MAE: l1
+=== MODEL COMPARISON (MEAN MAE, FOLD 4) ===
+                                                               model  MAE_mean  MAE_std  MAE_fold4  RMSE_fold4  MAPE_pct_fold4
+                                     ablation_without_7d_market_mean   102.706    3.343    106.073     634.050           4.526
+                                         ablation_add_7d_market_mean   103.938    8.919    118.318     637.773           4.981
+        lightgbm_best_target_log_rate_per_mile_smearing_objective_l1   103.938    8.919    118.318     637.773           4.981
+                                             ablation_remove_lat_lon   103.968    8.421    117.468     637.394           4.945
+                                           ablation_remove_geography   109.169    5.564    113.220     635.713           4.887
+                                    ablation_remove_target_encodings   110.994   22.724    149.743     645.364           6.383
+     lightgbm_best_target_log_rate_per_mile_smearing_objective_huber   131.315   12.946    146.403     648.142           6.220
+                                              ablation_remove_market   134.353   24.484    119.278     629.649           5.223
+lightgbm_best_target_log_rate_per_mile_smearing_objective_regression   136.114   13.800    150.216     650.360           6.437
+                          lightgbm_target_log_rate_per_mile_smearing   136.114   13.800    150.216     650.360           6.437
+                                   lightgbm_target_log_rate_per_mile   141.398   17.132    160.983     653.861           6.857
+                                                    ridge_engineered   145.523   12.551    166.522     645.316          10.586
+                                       lightgbm_target_rate_per_mile   149.077   13.803    161.095     653.563           6.872
+                                     lightgbm_target_log_posted_rate   151.742   18.993    180.169     660.018           7.473
+                                         lightgbm_target_posted_rate   157.736   14.481    175.716     658.790           7.465
+                              baseline_equipment_distance_median_rpm   160.667   23.940    140.125     638.772           6.400
+                                          baseline_global_median_rpm   243.626   11.123    256.953     684.248          11.631
+=== ABLATIONS ===
+                           model  MAE_mean  MAE_std  MAE_fold4  RMSE_fold4  MAPE_pct_fold4
+ ablation_without_7d_market_mean   102.706    3.343    106.073     634.050           4.526
+     ablation_add_7d_market_mean   103.938    8.919    118.318     637.773           4.981
+         ablation_remove_lat_lon   103.968    8.421    117.468     637.394           4.945
+       ablation_remove_geography   109.169    5.564    113.220     635.713           4.887
+ablation_remove_target_encodings   110.994   22.724    149.743     645.364           6.383
+          ablation_remove_market   134.353   24.484    119.278     629.649           5.223
+=== BEST MODEL FOLD4 CHECKS ===
+best=ablation_without_7d_market_mean; positives=9523/9523; training target range=$57.22..$25533.00; predictions outside target range=0
+Saved reports/model_comparison.csv, model_ablation.csv, fold_detailed_metrics.csv, best_model_fold4_breakdown.csv and extrapolation checks.

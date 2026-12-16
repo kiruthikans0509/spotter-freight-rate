@@ -1,0 +1,37 @@
+=== TRAIN MONTHLY QUOTE vs DISTANCE ===
+  month    n  spearman_distance  pearson_distance  spearman_log_distance  pearson_log_distance  curve_amplitude  curve_sign  distance_min  distance_max
+2025-01 4918            -0.7883           -0.7212                -0.7883               -0.8200           0.8491          -1       70.0000     3342.6000
+2025-02 4337            -0.7773           -0.7151                -0.7773               -0.8158           0.8942          -1       70.0000     3360.1000
+2025-03 5036            -0.7580           -0.6974                -0.7580               -0.7944           0.8916          -1       70.0000     3439.8000
+2025-04 4819             0.7731            0.7132                 0.7731                0.8088           0.8725           1       70.0000     3284.2000
+2025-05 4913             0.7893            0.7246                 0.7893                0.8244           0.9157           1       70.0000     3315.5000
+2025-06 4783            -0.7590           -0.6998                -0.7590               -0.7977           0.9945          -1       70.0000     3362.3000
+2025-07 4912             0.7762            0.7161                 0.7762                0.8076           0.9035           1       70.0000     3354.0000
+2025-08 4759             0.0184            0.0152                 0.0184                0.0181           0.1037           1       70.0000     3317.1000
+2025-09 4670            -0.7671           -0.7008                -0.7671               -0.8028           0.9849          -1       70.0000     3387.5000
+2025-10 4853             0.7879            0.7152                 0.7879                0.8213           0.8964           1       70.0000     3396.6000
+=== VALIDATION MONTHLY QUOTE vs DISTANCE (NO LABELS) ===
+  month    n  spearman_distance  pearson_distance  spearman_log_distance  pearson_log_distance  curve_amplitude  curve_sign  distance_min  distance_max
+2025-11 5836             0.0178            0.0174                 0.0178                0.0091           0.0844           1       70.0000     3325.7000
+2025-12 6164             0.0111            0.0055                 0.0111                0.0125           0.0733           1       70.0000     3311.1000
+=== SIGNED QUOTE RESIDUAL vs RPM TARGET RESIDUAL ===
+  month    n  curve_sign  spearman_signed_quote_resid_vs_target_resid
+2025-01 4918          -1                                      -0.3979
+2025-02 4337          -1                                      -0.4086
+2025-03 5036          -1                                      -0.5468
+2025-04 4819           1                                      -0.4622
+2025-05 4913           1                                      -0.4537
+2025-06 4783          -1                                      -0.5885
+2025-07 4912           1                                      -0.4945
+2025-08 4759           1                                      -0.0073
+2025-09 4670          -1                                      -0.5449
+2025-10 4853           1                                      -0.4643
+=== TIME-HONEST LIGHTGBM QUOTE RESIDUAL CHECK ===
+              fold                features     MAE    RMSE  MAPE_pct
+Jan-Jun -> Jul-Aug   without quote feature 132.696 630.299     5.773
+Jan-Jun -> Jul-Aug with quote_resid_signed 165.637 645.017     7.189
+Jan-Aug -> Sep-Oct   without quote feature 160.879 648.584     6.857
+Jan-Aug -> Sep-Oct with quote_resid_signed 154.502 645.174     6.534
+Decision rule: retain quote_signal only if both chronological folds improve and Nov/Dec show a clear, nonzero, identifiable curve sign.
+Assessment: see tables above; the validation feature curves are fitted without labels.
+Figure: reports/figures/quote_signal_vs_distance.png
